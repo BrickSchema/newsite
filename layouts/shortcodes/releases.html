@@ -1,28 +1,105 @@
-<table class="{{ .Get 0 }}" style="{{ .Get 1 }}">
-  <thead>
-    <tr>
-      <th>Version</th>
-      <th>Release Date</th>
-      <th>Downloads</th>
-      <th>Changelog</th>
-    </tr>
-  </thead>
-  <tbody>
-    {{ with .Site.Data.releases }}
-      {{ range . }}
-        <tr class="release">
-          <td class="release">{{ .version }}</td>
-          <td class="release">{{ .release_date }}</td>
-          <td class="release downloadbox">
-            <div class="download-links">
-                {{ range $key, $value := .downloads }}
-                <a href="{{ $value }}">{{ $key }}</a>
-                {{ end }}
-            </div>
-          </td>
-          <td class="release"><a href="{{ .changelog }}">Changelog</a></td>
-        </tr>
+{{ $catalog := readFile "data/releases.json" | transform.Unmarshal }}
+{{ $releases := where $catalog "version" "ne" "Nightly" }}
+{{ range first 1 $releases }}
+  {{ $release := . }}
+  {{ $series := delimit (first 2 (split .version ".")) "." }}
+  <p><strong>Brick {{ .version }}</strong> · Latest stable release · <time datetime="{{ .release_date }}">{{ .release_date }}</time> · <a href="{{ .changelog }}">Release notes</a> · <a href="{{ printf "/schema/%s/Brick.ttl" $series | relURL }}">Brick {{ $series }} series (.ttl)</a></p>
+  {{ with .with_imports }}
+    <p><a class="brick-download" href="{{ . }}">Download Brick with dependencies (.ttl)</a></p>
+    <p>Use <code>Brick+imports.ttl</code> to validate a model or try Brick locally. It includes Brick, RealEstateCore, and their imported ontologies.</p>
+  {{ else }}
+    {{ with index .downloads "Turtle" }}<p><a class="brick-download" href="{{ . | relURL }}">Download Brick (.ttl)</a></p>{{ end }}
+  {{ end }}
+  <details class="brick-release-details">
+    <summary>Other distributions and formats</summary>
+    <ul>
+      <li><strong>Brick and RealEstateCore</strong> for platforms that manage their own imports.
+        {{ range $format := slice "Turtle" "RDF/XML" "JSON-LD" }}
+          {{ with index $release.downloads $format }}<a href="{{ . | relURL }}">{{ $format }}</a>{{ end }}
+        {{ end }}
+      </li>
+      {{ with .brick_only }}
+        <li><a href="{{ . }}">Brick ontology only (.ttl)</a> for tools that manage RealEstateCore and other dependencies separately.</li>
       {{ end }}
-    {{ end }}
-  </tbody>
-</table>
+      {{ with .with_extensions }}
+        <li><a href="{{ . }}">Brick with extensions (.ttl)</a> includes RealEstateCore and the repository's extensions. Load other imports separately.</li>
+      {{ end }}
+    </ul>
+    <p>Use a full version number in download URLs for reproducible builds. The unversioned <code>/schema/Brick</code> URL follows the latest stable release.</p>
+  </details>
+{{ end }}
+
+<details class="brick-release-details">
+  <summary>Latest patch in each minor series</summary>
+  <p>These URLs follow the latest stable patch in their series. Use a full version number when you need to pin a specific release.</p>
+  <div class="brick-release-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Series</th>
+          <th scope="col">Current version</th>
+          <th scope="col">Downloads</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ $seen := slice }}
+        {{ range $releases }}
+          {{ $series := delimit (first 2 (split .version ".")) "." }}
+          {{ if not (in $seen $series) }}
+            {{ $seen = $seen | append $series }}
+            {{ $base := printf "/schema/%s/Brick" $series }}
+            <tr>
+              <th scope="row">{{ $series }}</th>
+              <td>{{ .version }}</td>
+              <td>
+                <a href="{{ print $base ".ttl" | relURL }}">Turtle</a>
+                <a href="{{ $base | relURL }}">RDF/XML</a>
+                <a href="{{ print $base ".jsonld" | relURL }}">JSON-LD</a>
+              </td>
+            </tr>
+          {{ end }}
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</details>
+
+{{ with after 1 $releases }}
+  <details class="brick-release-details">
+    <summary>Previous stable releases</summary>
+    <div class="brick-release-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Version</th>
+            <th scope="col">Released</th>
+            <th scope="col">Downloads</th>
+            <th scope="col">Release notes and assets</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range . }}
+            {{ $release := . }}
+            <tr>
+              <th scope="row">{{ .version }}</th>
+              <td><time datetime="{{ .release_date }}">{{ .release_date }}</time></td>
+              <td>
+                {{ range $format := slice "Turtle" "RDF/XML" "JSON-LD" }}
+                  {{ with index $release.downloads $format }}<a href="{{ . | relURL }}">{{ $format }}</a>{{ end }}
+                {{ end }}
+              </td>
+              <td><a href="{{ .changelog }}">Brick {{ .version }} release</a></td>
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+  </details>
+{{ end }}
+
+{{ range where $catalog "version" "eq" "Nightly" }}
+  <p><strong>Nightly build</strong> for testing upcoming changes.
+    {{ with index .downloads "Turtle" }}<a href="{{ . }}">Download nightly Turtle</a> · {{ end }}
+    <a href="{{ .changelog }}">Nightly release assets</a>
+  </p>
+{{ end }}

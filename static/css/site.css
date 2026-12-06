@@ -1,15 +1,27 @@
-.download-links {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
+.markdown a.brick-download {
+    display: inline-block;
+    padding: 0.55rem 0.85rem;
+    color: #fff;
+    background: #185a80;
+    border-radius: 0.25rem;
+    font-weight: 600;
 }
 
-.download-links a {
-    margin-right: 10px; /* Optional: space between links */
+.markdown a.brick-download:hover {
+    background: #114460;
 }
 
-.downloadbox {
-    width: 50%;
+.brick-release-details summary {
+    cursor: pointer;
+}
+
+.brick-release-table {
+    overflow-x: auto;
+}
+
+.brick-release-details li a + a,
+.brick-release-table td a + a {
+    margin-inline-start: 0.5rem;
 }
 
 .reportlist-container {
