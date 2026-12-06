@@ -2,7 +2,8 @@
 {{ $releases := where $catalog "version" "ne" "Nightly" }}
 {{ range first 1 $releases }}
   {{ $release := . }}
-  <p><strong>Brick {{ .version }}</strong> · Latest stable release · <time datetime="{{ .release_date }}">{{ .release_date }}</time> · <a href="{{ .changelog }}">Release notes</a></p>
+  {{ $series := delimit (first 2 (split .version ".")) "." }}
+  <p><strong>Brick {{ .version }}</strong> · Latest stable release · <time datetime="{{ .release_date }}">{{ .release_date }}</time> · <a href="{{ .changelog }}">Release notes</a> · <a href="{{ printf "/schema/%s/Brick.ttl" $series | relURL }}">Brick {{ $series }} series (.ttl)</a></p>
   {{ with .with_imports }}
     <p><a class="brick-download" href="{{ . }}">Download Brick with dependencies (.ttl)</a></p>
     <p>Use <code>Brick+imports.ttl</code> to validate a model or try Brick locally. It includes Brick, RealEstateCore, and their imported ontologies.</p>
@@ -27,6 +28,41 @@
     <p>Use a full version number in download URLs for reproducible builds. The unversioned <code>/schema/Brick</code> URL follows the latest stable release.</p>
   </details>
 {{ end }}
+
+<details class="brick-release-details">
+  <summary>Latest patch in each minor series</summary>
+  <p>These URLs follow the latest stable patch in their series. Use a full version number when you need to pin a specific release.</p>
+  <div class="brick-release-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Series</th>
+          <th scope="col">Current version</th>
+          <th scope="col">Downloads</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ $seen := slice }}
+        {{ range $releases }}
+          {{ $series := delimit (first 2 (split .version ".")) "." }}
+          {{ if not (in $seen $series) }}
+            {{ $seen = $seen | append $series }}
+            {{ $base := printf "/schema/%s/Brick" $series }}
+            <tr>
+              <th scope="row">{{ $series }}</th>
+              <td>{{ .version }}</td>
+              <td>
+                <a href="{{ print $base ".ttl" | relURL }}">Turtle</a>
+                <a href="{{ $base | relURL }}">RDF/XML</a>
+                <a href="{{ print $base ".jsonld" | relURL }}">JSON-LD</a>
+              </td>
+            </tr>
+          {{ end }}
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</details>
 
 {{ with after 1 $releases }}
   <details class="brick-release-details">
