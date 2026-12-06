@@ -1,32 +1,35 @@
 ---
 title: Tools and Downloads
+weight: 1
 ---
 
 ## Brick Distribution
 
-The Brick ontology is distributed as a set of [Turtle][15] files.
-Turtle is a compact textual format that is understood by most Semantic Web tools.
+Brick is available in [Turtle][15], RDF/XML, and JSON-LD. Choose a distribution based on which dependencies your application manages.
 
-{{< releases "table table-striped table-bordered" "width: 100%; max-width: 100%;" >}}
+{{< releases >}}
 
-As of 1.4.0, the `Brick` download above contains the Brick and RealEstateCore ontologies in the same file.
-Prior to version 1.4.0, the `Brick` downloads above only contain the core Brick ontology and require the use of other ontologies to fully validate any models.
-See the [Brick distributions](https://docs.brickschema.org/lifecycle/distribution.html) page for more information.
-Other Brick distributions (`Brick+imports.ttl`, `Brick-only.ttl`, `Brick+extensions.ttl` and `imports.zip`) are available by clicking on the "Changelog" link above.
+The main Brick file includes RealEstateCore starting with Brick 1.4.0. See the [distribution documentation](https://docs.brickschema.org/lifecycle/distribution.html) for details about imports and extensions.
 
 ## Brick Tools
----
 
-Coming soon...
+- [Brick Ontology Explorer](https://ontology.brickschema.org/) lets you browse classes and relationships.
+- [Brick Python library](https://brickschema.readthedocs.io/en/latest/) supports loading, querying, and validating Brick models.
+- [OntoEnv](https://github.com/gtfierro/ontoenv-rs) manages RDF ontologies and resolves their imports.
+- [Shifty](https://github.com/gtfierro/shifty) validates RDF graphs against SHACL shapes and runs SHACL rules.
+- [metadata-annotator](https://github.com/DataDrivenCPS/metadata-annotator) helps turn source documents into Brick models that you can review and export as RDF.
+- The [Brick user guide](https://docs.brickschema.org/) covers modeling, inference, and validation.
 
 ## Reference Brick Models
+
+The [Brick example models](https://github.com/BrickSchema/Brick/tree/master/examples) cover controllers, meters, lighting, and other common systems.
 
 
 ### Mortardata Brick Models
 
 These models are anonymized representations of real buildings, as originally published in the [Mortar][18] paper.
 
-{{< listfiles path="static/ttl/mortar/" >}}
+{{< listfiles path="static/ttl/mortar/" extension=".ttl" >}}
 
 ### Original Brick Reference Models
 
@@ -141,7 +144,7 @@ Memoori 2019
 
 [Why Brick is a Game Changer for Smart Buildings][24]. Memoori Webinar 2019
 
-[Writing Portable Building Analytics with the Brick Metadata Schema](files/acm-e-energy-2019-portable-brick.pdf). Presented at ACM E-Energy 2019
+[Writing Portable Building Analytics with the Brick Metadata Schema](https://raw.githubusercontent.com/BrickSchema/brick-website/b9506a909d4ccc1abe3234147ce13377f17a6bf9/webpages/files/acm-e-energy-2019-portable-brick.pdf). Presented at ACM e-Energy 2019.
 
 #### 2016
 
@@ -156,12 +159,12 @@ Memoori 2019
 [6]: /papers/Brick-BuildSys-2016-Balaji.pdf
 [7]: /papers/Brick_BuildSys_Presentation.pdf
 [8]: /papers/DemoBrick-BuildSys-2016-Balaji.pdf
-[9]: https://brickschema.org/docs/Brick-Leaflet.pdf
-[10]: /ttl/old/soda_brick.ttl
-[11]: /ttl/old/ghc_brick.ttl
-[12]: /ttl/old/rice_brick.ttl
-[13]: /ttl/old/ebu3b_brick.ttl
-[14]: /ttl/old/gtc_brick.ttl
+[9]: /docs/Brick-Leaflet.pdf
+[10]: https://raw.githubusercontent.com/BrickSchema/brick-website/b9506a909d4ccc1abe3234147ce13377f17a6bf9/static/ttl/soda_brick.ttl
+[11]: https://raw.githubusercontent.com/BrickSchema/brick-website/b9506a909d4ccc1abe3234147ce13377f17a6bf9/static/ttl/ghc_brick.ttl
+[12]: https://raw.githubusercontent.com/BrickSchema/brick-website/b9506a909d4ccc1abe3234147ce13377f17a6bf9/static/ttl/rice_brick.ttl
+[13]: https://raw.githubusercontent.com/BrickSchema/brick-website/b9506a909d4ccc1abe3234147ce13377f17a6bf9/static/ttl/ebu3b_brick.ttl
+[14]: https://raw.githubusercontent.com/BrickSchema/brick-website/b9506a909d4ccc1abe3234147ce13377f17a6bf9/static/ttl/gtc_brick.ttl
 [15]: https://www.w3.org/TR/turtle/
 [16]: /papers/HodDB-BuildSys-2017-Fierro.pdf
 [17]: /papers/HodDB-TOSN-2018-Fierro.pdf

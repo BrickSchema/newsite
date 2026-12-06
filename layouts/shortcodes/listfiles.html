@@ -1,12 +1,11 @@
 {{ $path := .Get "path" }}{{ $files := readDir $path }}
+{{ $extension := .Get "extension" | default "" }}
 <div class="reportlist-container">
     {{ range sort $files ".Name" "asc" }}
-        {{ if not .IsDir }}
-            {{ if ne .Name "index.md" }}
-                <div class="reportitem">
-                    <a href="/{{ replace (replace $path "static/" "" ) "content/" ""}}{{ .Name }}">{{ .Name }}</a>
-                </div>
-            {{ end }}
+        {{ if and (not .IsDir) (ne .Name "index.md") (strings.HasSuffix .Name $extension) }}
+            <div class="reportitem">
+                <a href="/{{ replace (replace $path "static/" "" ) "content/" ""}}{{ .Name }}">{{ .Name }}</a>
+            </div>
         {{ end }}
     {{ end }}
 </div>

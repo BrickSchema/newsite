@@ -4,24 +4,21 @@ title: Introduction
 bookFlatSection: true
 ---
 
-# Brick: A Uniform Metadata Schema for Buildings
+# Brick metadata schema for buildings {#brick-a-uniform-metadata-schema-for-buildings}
 
 
 ## What is Brick?
 
-Brick is an open-source effort to standardize semantic descriptions of the **physical, logical and virtual assets** in buildings and the **relationships between them**.
-Brick consists of an **extensible dictionary** of terms and concepts in and around buildings, a set of **relationships** for linking and composing concepts together, and a **flexible data model** permitting seamless integration of Brick with existing tools and databases.
-Through the use of powerful Semantic Web technology, Brick can describe the broad set of idiosyncratic and custom features, assets and subsystems found across the building stock in a consistent matter.
+Brick is an open-source ontology for describing building equipment, sensors, controls, spaces, and the relationships between them. It gives applications a common vocabulary for questions like which air handling unit serves a zone or which sensors report its temperature.
 
-![](/img/brick-model-example.png)
+![Example Brick model showing relationships between building assets](/img/brick-model-example.png)
 
 ## Getting Started
 
-- Check out Brick development on [GitHub](https://github.com/BrickSchema/Brick) to file bugs, contribute, or learn more about the project
-- Download the latest Brick stable or nightly release from the [Brick releases page](https://github.com/BrickSchema/Brick/releases)
-- Read the Brick [developer documentation](https://docs.brickschema.org) to learn how to use Brick in your own projects
-- Browse the new [ontology documentation](https://ontology.brickschema.org) to explore the Brick ontology and its concepts
-- Join the Google Group to discuss Brick with the community: [Brick Schema Google Group](https://groups.google.com/forum/#!forum/brickschema)
+- [Download Brick]({{< relref "/resources#brick-distribution" >}}) to use the current stable release or find a specific version.
+- [Create a Brick model](https://docs.brickschema.org/lifecycle/creation.html) with the user documentation.
+- [Explore the ontology](https://ontology.brickschema.org) to look up classes and relationships.
+- [Join the Brick community]({{< relref "/contact" >}}) to ask questions, report issues, or contribute.
 
 ## Benefits of Brick
 
